@@ -22,6 +22,8 @@ You can tell NetPad where your SDK is installed by going to <kbd><kbd>Settings</
 
 ## "NetPad" is damaged and can't be opened. You should move it to the Trash.
 
+![image](https://github.com/tareqimbasher/NetPad/assets/8684786/297046d3-d183-4120-b76f-c4423dd644b1)
+
 If you get this message on macOS this means your system is configured to not allow unsigned apps to run. NetPad is not yet a signed application and on most macOS systems users are likely to receive this message.
 
 To resolve this issue, open a terminal and execute:
