@@ -2,6 +2,7 @@ Data connections are a way to add data source that can be accessed easily in a s
 
 * Microsoft SQL Server
 * PostgreSQL
+* SQLite
 
 :computer_mouse: To add a connection, click the `+` icon in the <kbd>Connections</kbd> explorer pane. Clicking <kbd>Save</kbd> once you're done will save the connection and scaffold it, making it ready to use in any of your scripts.
 
@@ -65,3 +66,22 @@ public partial class Program
 > :bulb: **Note**
 > 
 > Since scripts are Top-Level Statements, they run in a static context. That means you cannot directly override `DbContext` methods. Instead use the partial class to override the methods you want as shown in the example above.
+
+## Schema Caching
+
+After a `DbContext` is generated for a connection, it will be cached for re-use. The validity of the cached `DbContext` will be verified the first time it is used after starting NetPad. If the schema has changed it will re-scaffolded and a new `DbContext` will be generated and cached.
+
+You can manually re-scaffold the database anytime by right-clicking a connection and selecting `Refresh`.
+
+#### How does schema cache validation work?
+Since each database engine works a little differently, different strategies are needed to determine if a schema has changed since the last time we saw it. In general though, the first time a database is scaffolded, metadata specific to that database's schema will be stored. The next time NetPad is started, and the connection used, database metadata will be recalculated and compared with the metadata we've previously cached.
+
+If the two values do not match, NetPad will re-scaffold the database and store the new metadata to compare against in the future. The important part is that generating this metadata is far quicker that scaffolding the database everytime NetPad is started.
+
+Below is an outline of what metadata is stored, per database engine type. This metadata is compared against to determine if the schema has changed:
+
+| Engine   | Metadata   |
+| :---     | :--- |
+| Microsoft SQL Server  | The date of the last modified user-created object:<br />`SELECT max(modify_date)`<br />`FROM sys.objects`<br />`WHERE is_ms_shipped = 'False'`<br />&nbsp;&nbsp;&nbsp;`AND type IN ('F', 'PK', 'U', 'V')`   |
+| PostgreSQL  | A MD5 hash is calculated from the result of:<br />`SELECT table_schema, table_name, column_name, is_nullable, data_type, is_identity`<br />`FROM information_schema.columns`<br />`WHERE table_schema NOT IN ('pg_catalog', 'information_schema')`<br />&nbsp;&nbsp;&nbsp;`AND table_schema NOT LIKE 'pg_toast%'`<br />`ORDER BY table_schema, table_name, column_name`  |
+| SQLite  | A MD5 hash is calculated from the result of:<br />`SELECT sql FROM sqlite_schema`  |
