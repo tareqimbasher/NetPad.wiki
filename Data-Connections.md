@@ -35,7 +35,7 @@ SaveChanges();
 
 ## Configuring the `DbContext`
 
-The script program inherits from `DbContext` so you can override and configure the generated `DbContext` as you see fit:
+The script program inherits from `DbContext` so you can override and configure the generated `DbContext` as needed:
 
 ```csharp
 var role = AspNetRoles.First(...);
@@ -59,6 +59,12 @@ public partial class Program
     public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
     {
         return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
+    // OnConfiguring is a special case. To override OnConfiguring, implement this partial method
+    protected partial void OnConfiguringPartial(DbContextOptionsBuilder optionsBuilder)
+    {
+       // Your code
     }
 }
 ```
