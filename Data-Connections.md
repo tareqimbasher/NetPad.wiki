@@ -62,7 +62,7 @@ public partial class Program
     }
 
     // OnConfiguring is a special case. To override OnConfiguring, implement this partial method
-    protected partial void OnConfiguringPartial(DbContextOptionsBuilder optionsBuilder)
+    partial void OnConfiguringPartial(DbContextOptionsBuilder optionsBuilder)
     {
        // Your code
     }
