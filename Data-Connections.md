@@ -61,6 +61,7 @@ public partial class Program
         return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
     }
 
+    // Coming in v0.6.1
     // OnConfiguring is a special case. To override OnConfiguring, implement this partial method
     partial void OnConfiguringPartial(DbContextOptionsBuilder optionsBuilder)
     {
