@@ -5,7 +5,7 @@ You can add a NuGet package using the Package Manager.
 :computer_mouse: To get to the Package Manager click the :wrench: icon (or press <kbd>F4</kbd>) to open your script's properties window then go to <kbd>Packages</kbd>.
 
 The window is split into 3 columns:
-* The left side column is your Local Package Cache. These are NuGet packages you have already downloaded and exist on your computer.
+* The left side column is your local Package Cache. These are NuGet packages you have already downloaded and exist on your computer.
 * The middle column allows you to search and download new packages from the NuGet repository.
 * The right column shows you information about a selected NuGet package.
 
@@ -14,7 +14,7 @@ NetPad downloads and caches NuGet packages into a custom directory. The location
 
 
 > :bulb: Tip
-> After adding a NuGet package, go to the <kbd>References</kbd> tab, select the package and then you can easily add the namespaces you want to use in your script.
+> After adding a NuGet package, go to the <kbd>References</kbd> tab, select the package and easily add the namespaces you want to use in your script.
 
 # Assemblies
 
