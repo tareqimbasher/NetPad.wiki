@@ -1,6 +1,12 @@
 # <img src="https://github.com/tareqimbasher/netpad/blob/main/src/Apps/NetPad.Apps.App/wwwroot/logo/circle/32x32.png?raw=true" /> NetPad
 
-NetPad is C# script runnner and playground. It is the quickest way to write and run C# code. This makes it great for prototyping and testing your ideas before you incorporate them in your projects, and also is an excellent learning tool for newcomers to C# or to experiment with new concepts.
+NetPad is C# playground. It is the quickest way to run some C# code without the ceremonies of creating and managing projects. This makes it a great tool for a variety of tasks, for example:
+
+- Prototyping and testing code before you incorporate it into your projects.
+- Experiment with C# features that you haven't used before. NetPad is a great way to start learning C#.
+- Query databases using LINQ or SQL.
+- Create and save your own utility or administration scripts.
+- Visualize Data in an interactive interface.
 
 
 ## Contents
