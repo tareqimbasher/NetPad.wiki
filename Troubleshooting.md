@@ -32,4 +32,4 @@ To resolve this issue, open a terminal and execute:
 xattr -cr /path/to/NetPad.app
 ```
 
-NetPad will run normally afterwards.
+NetPad will run normally afterwards. See [this discussion](https://github.com/tareqimbasher/NetPad/discussions/90) for a tip.
