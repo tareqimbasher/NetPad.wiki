@@ -22,6 +22,14 @@ You can also reference and use your own assemblies.
 
 :computer_mouse: Click the :wrench: icon (or press **F4**) to open your script's properties window and then go to <kbd>References</kbd>. Here you can click the <kbd>Browse</kbd> button to select an assembly from your computer and then directly use it in your script.
 
-If your assembly depends on other assemblies, NetPad will attempt to load the dependencies from the same directory as the selected target assembly. You can also add the dependency assemblies directly in <kbd>References</kbd>.
+If your assembly depends on other assemblies, NetPad will attempt to load the dependencies from the same directory as the selected target assembly. You can also add the dependencies directly in <kbd>References</kbd>.
 
 Feel free to mix and match referencing NuGet and local assemblies.
+
+# `InternalsVisibleTo`
+
+NetPad compiles your script into an assembly with the name "NetPadScript". To make the internals of your own assemblies visible to NetPad scripts add this attribute to your assembly:
+
+```csharp
+[InternalsVisibleTo("NetPadScript")]
+```
