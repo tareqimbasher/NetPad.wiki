@@ -1,4 +1,4 @@
-Data connections are a way to add data source that can be accessed easily in a script. Data connections were designed to support a wide variety of data sources like databases, Excel files, flat files...etc. While more will be added soon, NetPad currently only supports database connections and for these providers only:
+Data connections are a way to add data sources that can be accessed easily in scripts. Data connections were designed to support a wide variety of data sources like databases, Excel files, flat files...etc. While more will be added, NetPad currently only supports database connections for these providers:
 
 * Microsoft SQL Server
 * PostgreSQL
@@ -13,7 +13,7 @@ Data connections are a way to add data source that can be accessed easily in a s
 > ```shell
 > dotnet tool install --global dotnet-ef
 > ```
-> You need version >= 5
+> You need version 5 or later.
 
 ## Data Context
 
@@ -71,11 +71,11 @@ public partial class Program
 
 > :bulb: **Note**
 > 
-> Since scripts are Top-Level Statements, they run in a static context. That means you cannot directly override `DbContext` methods. Instead use the partial class to override the methods you want as shown in the example above.
+> Since scripts in NetPad are Top-Level Statements, they run in a static context. That means you cannot directly override `DbContext` methods. Instead add the methods you want to override in the partial `Program` class as shown in the example above.
 
 ## Schema Caching
 
-After a `DbContext` is generated for a connection, it will be cached for re-use. The validity of the cached `DbContext` will be verified the first time it is used after starting NetPad. If the schema has changed it will re-scaffolded and a new `DbContext` will be generated and cached.
+After a `DbContext` is generated for a connection, it will be cached for re-use. The validity of the cached `DbContext` will be verified the first time it is used after starting NetPad. If the schema has changed it will be re-scaffolded and a new `DbContext` will be generated and cached.
 
 You can manually re-scaffold the database anytime by right-clicking a connection and selecting `Refresh`.
 
