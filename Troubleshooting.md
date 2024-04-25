@@ -20,7 +20,7 @@ If it cannot find your .NET SDK installation in any of those locations it will a
 
 You can tell NetPad where your SDK is installed by going to <kbd><kbd>Settings</kbd> > <kbd>General</kbd> > <kbd>Folders</kbd></kbd> and adding the full path to your .NET SDK installation directory in the <kbd>.NET SDK</kbd> setting.
 
-## "NetPad" is damaged and can't be opened
+## NetPad is damaged and can't be opened
 
 ![image](https://github.com/tareqimbasher/NetPad/assets/8684786/297046d3-d183-4120-b76f-c4423dd644b1)
 
