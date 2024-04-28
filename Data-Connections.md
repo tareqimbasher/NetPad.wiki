@@ -44,7 +44,7 @@ role.Name = "NewRoleName";
 
 SaveChanges();
 
-public partial class Program
+partial class Program
 {
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
