@@ -85,6 +85,18 @@ Video.FromPath(...).Dump();
 
 > **Note:** using the `FromBytes` method will internally convert the source to a Base64 string and is provided as a convenience method.
 
+These types inherit from the `MediaFile` base class which has these methods:
+
+```csharp
+var image = Image.FromPath("/path/to/image.png");
+
+// Opens the file with the default application and immediately returns.
+image.Open();
+
+// Opens the file with the default application and waits for it to exit.
+image.OpenAndWait();
+```
+
 ## HTML
 
 **Support is still experimental**
