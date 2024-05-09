@@ -2,7 +2,7 @@ These are common issues that some users will run into and how to resolve them.
 
 ## NetPad cannot find my .NET SDK installation
 
-See the [.NET SDK](https://github.com/tareqimbasher/NetPad/wiki/.NET-SDK/_edit#sdk-installation) page. If you are still having trouble please open an Issue.
+See the [.NET SDK](https://github.com/tareqimbasher/NetPad/wiki/.NET-SDK#sdk-installation) page. If you are still having trouble please open an Issue.
 
 ## NetPad is damaged and can't be opened
 
