@@ -2,24 +2,7 @@ These are common issues that some users will run into and how to resolve them.
 
 ## NetPad cannot find my .NET SDK installation
 
-NetPad will search the following locations by default (in order):
-
-Windows:
-* `{HomeDirectory}\.dotnet`
-* `C:\Program Files\dotnet\x64`
-* `C:\Program Files\dotnet`
-
-Linux/macOS:
-* `{HomeDirectory}/.dotnet`
-* `/usr/local/share/dotnet`
-* `/usr/share/dotnet`
-* `/usr/lib/dotnet`
-* `/usr/lib64/dotnet`
-* `/opt/dotnet`
-
-If it cannot find your .NET SDK installation in any of those locations it will attempt to execute `dotnet` from your `$PATH` and use it if it's found.
-
-You can tell NetPad where your SDK is installed by going to <kbd><kbd>Settings</kbd> > <kbd>General</kbd> > <kbd>Folders</kbd></kbd> and adding the full path to your .NET SDK installation directory in the <kbd>.NET SDK</kbd> setting.
+See the [.NET SDK](https://github.com/tareqimbasher/NetPad/wiki/.NET-SDK/_edit#sdk-installation) page. If you are still having trouble please open an Issue.
 
 ## NetPad is damaged and can't be opened
 
