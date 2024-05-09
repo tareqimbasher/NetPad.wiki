@@ -9,6 +9,16 @@ NetPad is a C# playground that allows you to write and run C# code instantly, wi
 - Create your own utility/administration scripts and run them anytime.
 
 
+## System Requirements
+
+A [.NET SDK](https://dotnet.microsoft.com/en-us/download) (v6 or greater)
+
+
+#### Additional requirements only if you plan to create and use database connections:
+
+* [.NET 6 Runtime](https://dotnet.microsoft.com/en-us/download) (not needed if .NET 6 SDK is installed)
+* [EF Core tools](https://learn.microsoft.com/en-us/ef/core/cli/dotnet)
+
 ## Contents
 
 * [[.NET SDK|.NET-SDK]]
