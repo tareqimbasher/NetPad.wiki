@@ -46,11 +46,6 @@ SaveChanges();
 
 partial class Program
 {
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
-    {
-        base.OnModelCreating(modelBuilder);
-    }
-
     public override int SaveChanges(bool acceptAllChangesOnSuccess)
     {
         return base.SaveChanges(acceptAllChangesOnSuccess);
@@ -59,6 +54,11 @@ partial class Program
     public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
     {
         return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+    }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
     }
 
     // OnConfiguring is a special case. To override OnConfiguring, implement this partial method.
@@ -72,6 +72,17 @@ partial class Program
 > :bulb: **Note**
 > 
 > Since scripts in NetPad are Top-Level Statements, they run in a static context. That means you cannot directly override `DbContext` methods. Instead add the methods you want to override in the partial `Program` class as shown in the example above.
+
+## Compiled Models
+
+Compiled models can improve EF Core startup time for applications with large models. A large model typically means 
+hundreds to thousands of entity types and relationships. You can opt to use a compiled model in the <kbd>Scaffolding</kbd>
+tab of the connection properties dialog.
+
+Compiled models are not effective for smaller models and have some limitations when used. To learn more about compiled 
+models and their limitations see [this](https://learn.microsoft.com/en-us/ef/core/performance/advanced-performance-topics?tabs=with-di%2Cexpression-api-with-constant#compiled-models).
+
+
 
 ## Schema Caching
 

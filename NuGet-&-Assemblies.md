@@ -9,12 +9,17 @@ The window is split into 3 columns:
 * The middle column allows you to search and download new packages from the NuGet repository.
 * The right column shows you information about a selected NuGet package.
 
+#### Package Cache
 
 NetPad downloads and caches NuGet packages into a custom directory. The location of this directory can be configured in <kbd><kbd>Settings</kbd> > <kbd>General</kbd> > <kbd>Folders</kbd> > <kbd>Package Cache</kbd></kbd>. You can purge this directory from the Package Manager.
 
 
 > :bulb: Tip
-> After adding a NuGet package, go to the <kbd>References</kbd> tab, select the package and easily add the namespaces you want to use in your script.
+> After adding a NuGet package, go to the <kbd>References</kbd> tab and select the package to easily add the namespaces you want to use in your script.
+
+#### Adding NuGet Sources
+NetPad will recognize additional NuGet sources added to your `Nuget.Config` file. There is no UI to manage these sources
+in NetPad so far, so you'll have to add them manually. [More info](https://learn.microsoft.com/en-us/nuget/consume-packages/configuring-nuget-behavior#config-file-locations-and-uses)
 
 # Assemblies
 

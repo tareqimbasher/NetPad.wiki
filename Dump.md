@@ -37,7 +37,7 @@ Persons.Where(p => p.Age > 30).Dump("Persons above the age of 30");
 Logs.Where(l => l.Level == "WRN").Dump(css: "card text-bg-warning w-25");
 ```
 
-> A later release will introduce the ability to define your own CSS classes and use them here.
+> You can also define your own CSS classes in `Settings > Styles` and use them here!
 
 `clear`: removes the output after the specified milliseconds.
 
@@ -84,6 +84,32 @@ Video.FromPath(...).Dump();
 ```
 
 > **Note:** using the `FromBytes` method will internally convert the source to a Base64 string and is provided as a convenience method.
+
+#### Sizing
+
+Media files will be rendered in their original size, but you can specify size using the `DisplayWidth` and `DisplayHeight` properties:
+
+```csharp
+new Image("/path/to/img.png")
+{
+    DisplayWidth = "128px",
+    DisplayHeight = "128px"
+}.Dump();
+```
+
+Or using extension methods:
+
+```csharp
+// Individually
+Image.FromPath("/path/to/img.png")
+  .WithDisplayWidth("100%");
+  .WithDisplayHeight("400px");
+
+// Together
+Image.FromPath(imageFile).WithDisplaySize("100%", "400px");
+```
+
+#### Methods
 
 These types inherit from the `MediaFile` base class which has these methods:
 
