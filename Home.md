@@ -25,4 +25,5 @@ A [.NET SDK](https://dotnet.microsoft.com/en-us/download) (v6 or greater)
 * [[Dump|Dump]]
 * [[Data Connections|Data-Connections]]
 * [[NuGet & Assemblies|NuGet-&-Assemblies]]
+* [[Styling|Styling]]
 * [[Troubleshooting|Troubleshooting]]
