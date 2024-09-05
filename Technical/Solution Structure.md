@@ -8,13 +8,13 @@ The solution is mainly divided into the following projects:
 
 ### `Apps`
 
-This solution folder contains client (frontend) applications.
+This solution folder contains applications (executables).
 
 #### `NetPad.Apps.App`
 
 This is the GUI app. It includes an ASP.NET backend and a JavaScript SPA, built with [Aurelia 2](https://docs.aurelia.io/), for the UI.
 
-The ASP.NET backend does most of the heavy lifting. It also serves the SPA web app which is rendered within a "shell." The backend is instructed on which shell should be used at startup. There are currently 2 shells the SPA can be rendered through.
+The ASP.NET backend does most of the heavy lifting like session management, executing scripts, scaffolding database connections...etc. It also serves the SPA web app which is rendered within a "shell." The backend is instructed on which shell should be used at startup. There are currently 3 shells the SPA can be rendered through.
 
 - **Web Browser:** Browsing to the app once the backend is running will serve the SPA directly in the browser.
 - **Electron:** When the ASP.NET backend starts, it will create the main Electron window which in turn loads the SPA using the same URL the web browser shell uses. Essentially the Electron window is acting as a portable browser.
@@ -45,13 +45,37 @@ As the name suggests, this project contains code that all other shells, and the 
 
 ### `Core`
 
-This solution folder contains "core" projects that do not depend on other projects in the solution but each other. They are meant to be as standalone as possible and should be able to be used in apps outside the NetPad ecosystem.
+This solution folder contains "core" projects that do not depend on other projects in the solution but each other. They are meant to be as standalone as possible and should be able to be used in apps outside the NetPad ecosystem if needed.
 
 There is currently only 1 project in this folder, although in the not so distant past there were many more 😄
 
 #### `NetPad.Runtime`
 
 This is the main core library that contains most of NetPad's functionality.
+
+### `External`
+
+This solution folder contains projects that were developed for use in NetPad but the intention is to separate them into their own repositories and published as NuGet packages. They will eventually be external dependencies that NetPad depends on.
+
+#### `O2Html`
+
+This library serializes .NET objects and values to HTML text and is what powers the `Dump()` method when executing scripts within the NetPad GUI. Dumped objects and values are serialized to HTML and rendered in the Output pane within NetPad.
+
+#### `OmniSharp.NET`
+
+This library is used to start and interact with an OmniSharp server instance. OmniSharp has little to no documentation and it was a real challenge figuring out how to get it to work. It provides an easy to use interface and abstracts the complexity of starting and interacting with OmniSharp.
+
+### `Plugins`
+
+This solution folder contains plugins for NetPad. The current Plugin system is quite sparse but will be improved.
+
+#### `NetPad.Plugins.OmniSharp`
+
+Contains NetPad specific functionality provided by OmniSharp.
+
+
+
+
 
 
 
