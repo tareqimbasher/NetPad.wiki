@@ -18,4 +18,5 @@
 * [Styling](https://github.com/tareqimbasher/NetPad/wiki/NuGet-&-Assemblies)
   * [App](https://github.com/tareqimbasher/NetPad/wiki/Styling#app-styles)
   * [Editor](https://github.com/tareqimbasher/NetPad/wiki/Styling#editor-styles)
+* [How To](https://github.com/tareqimbasher/NetPad/wiki/How-Tos)  
 * [Troubleshooting](https://github.com/tareqimbasher/NetPad/wiki/Troubleshooting)  
