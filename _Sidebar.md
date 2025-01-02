@@ -15,7 +15,7 @@
   * [NuGet](https://github.com/tareqimbasher/NetPad/wiki/NuGet-&-Assemblies#nuget)
   * [Assemblies](https://github.com/tareqimbasher/NetPad/wiki/NuGet-&-Assemblies#assemblies)
   * [`InternalsVisibleTo`](https://github.com/tareqimbasher/NetPad/wiki/NuGet-&-Assemblies#internalsvisibleto)
-* [Styling](https://github.com/tareqimbasher/NetPad/wiki/NuGet-&-Assemblies)
+* [Styling](https://github.com/tareqimbasher/NetPad/wiki/Styling)
   * [App](https://github.com/tareqimbasher/NetPad/wiki/Styling#app-styles)
   * [Editor](https://github.com/tareqimbasher/NetPad/wiki/Styling#editor-styles)
 * [How To](https://github.com/tareqimbasher/NetPad/wiki/How-Tos)  
