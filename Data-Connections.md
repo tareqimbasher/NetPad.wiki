@@ -1,8 +1,10 @@
-Data connections are a way to add data sources that can be accessed easily in scripts. Data connections were designed to support a wide variety of data sources like databases, Excel files, flat files...etc. While more will be added, NetPad currently only supports database connections for these providers:
+Data connections are a way to add data sources that can be accessed easily in scripts. Data connections were designed to support a wide variety of data sources like databases, Excel files, flat files...etc. NetPad currently supports database connections for these providers:
 
 * Microsoft SQL Server
 * PostgreSQL
 * SQLite
+* MySQL
+* MariaDB
 
 :computer_mouse: To add a connection, click the `+` icon in the <kbd>Connections</kbd> explorer pane. Clicking <kbd>Save</kbd> once you're done will save the connection and scaffold it, making it ready to use in any of your scripts.
 
@@ -13,7 +15,7 @@ Data connections are a way to add data sources that can be accessed easily in sc
 > ```shell
 > dotnet tool install --global dotnet-ef
 > ```
-> You need version 5 or later.
+> You need version 6 or later.
 
 ## Data Context
 
@@ -35,7 +37,7 @@ SaveChanges();
 
 ## Configuring the `DbContext`
 
-The script program inherits from `DbContext` so you can override and configure the generated `DbContext` as needed:
+Your script program inherits from `DbContext` so you can override and configure the generated `DbContext` as needed:
 
 ```csharp
 var role = AspNetRoles.First(...);

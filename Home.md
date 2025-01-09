@@ -8,13 +8,16 @@ NetPad is a C# playground that allows you to write and run C# code instantly, wi
 - Query databases using LINQ or SQL.
 - Create your own utility/administration scripts and run them anytime.
 
+### Suggestions
 
-## System Requirements
+Please open an issue if you'd like to see additional topics in the wiki or spot mistakes that need to be corrected.
 
-The following must be installed to use NetPad:
+### System Requirements
+
+A .NET SDK is required to use NetPad:
 
 * [.NET SDK](https://dotnet.microsoft.com/en-us/download) (v6 or later)
 
-Additional requirement if you plan to create and use database connections:
+You will also need to install the Entity Framework Core cli tool to create and use database connections:
 
-* [EF Core tools](https://learn.microsoft.com/en-us/ef/core/cli/dotnet) (.NET 5 or later)
+* [EF Core tools](https://learn.microsoft.com/en-us/ef/core/cli/dotnet)

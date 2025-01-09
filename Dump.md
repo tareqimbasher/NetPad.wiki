@@ -144,7 +144,7 @@ O2Html.Dom
 
 ### Examples
 
-Dump raw HTML:
+#### Dump raw HTML:
 
 ```csharp
 TextNode.RawText("""
@@ -176,13 +176,13 @@ TextNode.RawText("""
 """).Dump();
 ```
 
-Use a fluent API to construct and dump an `Element`:
+#### Use a fluent API to construct and dump an `Element`:
 
 ```csharp
 new Element("div").AddClass("badge bg-info").AddText("Hello World!").Dump();
 ```
 
-Build an interactive `form`:
+#### Build an interactive `form`:
 
 ```csharp
 var form = new Element("form")
@@ -229,7 +229,7 @@ TextNode.RawText("""
 """).Dump();
 ```
 
-Create an HTML document from scratch and render it inside an `iframe`:
+#### Create an HTML document from scratch and render it inside an `iframe`:
 
 ```csharp
 // Let's start by creating our HTML document
