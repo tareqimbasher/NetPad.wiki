@@ -12,28 +12,42 @@ This solution folder contains applications (executables).
 
 #### `NetPad.Apps.App`
 
-This is the GUI app. It includes an ASP.NET backend and a JavaScript SPA, built with [Aurelia 2](https://docs.aurelia.io/), for the UI.
+This is the "main" app. It includes two components: the .NET web app backend, and the JavaScript SPA UI.
 
-The ASP.NET backend does most of the heavy lifting like session management, executing scripts, scaffolding database connections...etc. It also serves the SPA web app which is rendered within a "shell." The backend is instructed on which shell should be used at startup. There are currently 3 shells the SPA can be rendered through.
+The .NET app does all of the heavy lifting like session management, executing scripts, scaffolding database connections...etc. The .NET app also serves the JS app.
 
-- **Web Browser:** Browsing to the app once the backend is running will serve the SPA directly in the browser.
-- **Electron:** When the ASP.NET backend starts, it will create the main Electron window which in turn loads the SPA using the same URL the web browser shell uses. Essentially the Electron window is acting as a portable browser.
-- **Tauri** `WIP`**:** This is in the testing phase still. [Tauri](https://v2.tauri.app/) is a native shell written in Rust that creates a window with a WebView control. In this case, the Tauri app starts first, before the ASP.NET backend. When launched it starts the backend and then loads the SPA, via the same URL as the other shells, into its WebView control. Tauri is a much more lightweight shell than Electron. You can read more about it [here](https://github.com/tareqimbasher/NetPad/issues/237).
+The NetPad UI can run in a number of different environments, called "shells":
+
+- **Web Browser:** The NetPad UI can be hosted as a web app and accessed from any browser.
+- **Electron:** NetPad can be packaged as an Electron desktop app.
+- **Tauri:** NetPad can be packaged as a [Tauri](https://v2.tauri.app/) desktop app.
+
+Some features require NetPad components to interface with the shell (ex. windowing features). Since every shell works differently, this interaction is abstracted. When the .NET app starts, an argument is supplied to tell it which shell implementation it should use. Each shell implementation is in a separate assembly in the `Apps` solution folder, named `NetPad.Apps.Shells.*`.
 
 #### `NetPad.Apps.Shells.Web`
 
-This project contains services specific to the Web (Browser) shell. These services are needed for the ASP.NET backend to communicate with the SPA running in the web browser. Communication from the backend to the SPA is needed for things like opening new windows, asking user for input...etc.
+The shell implementation for the web (browser) shell. This is the default shell if no other shell is selected at startup.
 
 #### `NetPad.Apps.Shells.Electron`
 
-This project contains services specific to the Electrons shell. Like the previous project, it contains services for the ASP.NET backend to communicate with the SPA hosted in Electron windows. When the ASP.NET backend starts, and is instructed to use the Electron shell, it creates the main Electron window using services implemented in this project.
+The shell implementation for the Electron shell.
 
-This project has a reference to [Electron.NET](https://github.com/ElectronNET/Electron.NET) which provides the ability to call into Electron.js from .NET code.
+##### How is the app started using this shell?
+
+When the Electron app starts it opens an IPC socket that is used for .NET-to-Electron communication. The Electron app then starts the .NET app, passing it the socket port it should connect to. Once the .NET app starts, it tells Electron to create the main window. This is powered by [Electron.NET](https://github.com/ElectronNET/Electron.NET).
 
 
 #### `NetPad.Apps.Shells.Tauri`
 
-Placeholder (`WIP`)
+The shell implementation for the Tauri shell.
+
+##### How is the app started using this shell?
+
+When the Tauri app starts it the .NET app, passing it the `--tauri` argument. It then waits for the .NET app to become available and then loads the SPA from the .NET app into its main window's WebView.
+
+#### `NetPad.Apps.ScriptHost`
+
+This process is used by the `ClientServerExecutionModel` to run a compiled user's script. It is started, and managed, by the .NET backend, and is not meant to be started manually by users.
 
 #### `NetPad.Apps.Shells.Common`
 
@@ -43,23 +57,17 @@ As the name suggests, this project contains code that all other shells, and the 
 - Implementations for some interfaces defined in `NetPad.Runtime` (the project with most of the core functionality) like an implementation of the `ISettingsRepository`
 - All the Commands/Queries (use cases) the application handles
 
-### `Core`
-
-This solution folder contains "core" projects that do not depend on other projects in the solution but each other. They are meant to be as standalone as possible and should be able to be used in apps outside the NetPad ecosystem if needed.
-
-There is currently only 1 project in this folder, although in the not so distant past there were many more 😄
-
-#### `NetPad.Runtime`
+### `Core/NetPad.Runtime`
 
 This is the main core library that contains most of NetPad's functionality.
 
 ### `External`
 
-This solution folder contains projects that were developed for use in NetPad but the intention is to separate them into their own repositories and published as NuGet packages. They will eventually be external dependencies that NetPad depends on.
+This solution folder contains projects that were developed to provide functionality for NetPad but written with the intention of publishing them separately as NuGet packages.
 
 #### `O2Html`
 
-This library serializes .NET objects and values to HTML text and is what powers the `Dump()` method when executing scripts within the NetPad GUI. Dumped objects and values are serialized to HTML and rendered in the Output pane within NetPad.
+A fast HTML serializer for .NET objects and values. It is what powers the `Dump()` method.
 
 #### `OmniSharp.NET`
 
@@ -67,13 +75,11 @@ This library is used to start and interact with an OmniSharp server instance. Om
 
 ### `Plugins`
 
-This solution folder contains plugins for NetPad. The current Plugin system is quite sparse but will be improved.
+This solution folder contains plugins for NetPad. The current plugin system is quite sparse and should be improved before building any more plugins.
 
 #### `NetPad.Plugins.OmniSharp`
 
-Contains NetPad specific functionality provided by OmniSharp.
-
-
+The bridge between NetPad and OmniSharp. This plugin has a UI component that is in `Apps/NetPad.Apps.App/App/src/core/@plugins/omnisharp`.
 
 
 
