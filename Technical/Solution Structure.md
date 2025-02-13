@@ -4,7 +4,7 @@ This document aims to provide an overview of the solution, high-level concepts a
 
 The solution is mainly divided into the following projects:
 
-![Solution Screenshot](image2.png)
+![Solution Screenshot](image3.png)
 
 ### `Apps`
 
