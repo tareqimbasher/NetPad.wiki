@@ -18,5 +18,6 @@
 * [Styling](https://github.com/tareqimbasher/NetPad/wiki/Styling)
   * [App](https://github.com/tareqimbasher/NetPad/wiki/Styling#app-styles)
   * [Editor](https://github.com/tareqimbasher/NetPad/wiki/Styling#editor-styles)
+* [Util](https://github.com/tareqimbasher/NetPad/wiki/Util)
 * [How To](https://github.com/tareqimbasher/NetPad/wiki/How-Tos)  
 * [Troubleshooting](https://github.com/tareqimbasher/NetPad/wiki/Troubleshooting)  
