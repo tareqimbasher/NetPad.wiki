@@ -47,19 +47,18 @@ Another option without the class wrapper is:
 ```csharp
 void Main(string[] args)
 {
-    var t = new Tech
+    var p = new Person
     {
         Id = 1,
-        Name = "Test Name"
+        Name = "John Doe"
     };
 
-    Console.WriteLine("Output");
-    t.Dump();
+    p.Dump();
 }
 
 Main(args);
 
-class Tech
+class Person
 {
     public int Id { get; set; }
     public string Name { get; set; }

@@ -176,6 +176,12 @@ TextNode.RawText("""
 """).Dump();
 ```
 
+You can also use the `Util` class:
+
+```csharp
+Util.RawHtml("<h1>Heading 1</h1>");
+```
+
 #### Use a fluent API to construct and dump an `Element`:
 
 ```csharp
