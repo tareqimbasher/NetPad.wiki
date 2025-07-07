@@ -11,6 +11,7 @@
   * [HTML](https://github.com/tareqimbasher/NetPad/wiki/Dump#html)
   * [`Span<T>` and `ReadOnlySpan<T>`](https://github.com/tareqimbasher/NetPad/wiki/Dump#spant-and-readonlyspant)
   * [Settings](https://github.com/tareqimbasher/NetPad/wiki/Dump#settings)
+* [Editor](https://github.com/tareqimbasher/NetPad/wiki/Editor)
 * [NuGet & Assemblies](https://github.com/tareqimbasher/NetPad/wiki/NuGet-&-Assemblies)
   * [NuGet](https://github.com/tareqimbasher/NetPad/wiki/NuGet-&-Assemblies#nuget)
   * [Assemblies](https://github.com/tareqimbasher/NetPad/wiki/NuGet-&-Assemblies#assemblies)

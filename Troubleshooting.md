@@ -25,3 +25,7 @@ NetPad will run normally afterwards. See [this discussion](https://github.com/ta
 If you get this message when starting NetPad on Windows, try these possible solutions:
 1. Disable then re-enable one or more of your network interfaces. See issues [#159](https://github.com/tareqimbasher/NetPad/issues/159) and [#111](https://github.com/tareqimbasher/NetPad/issues/111).
 2. Restart `winnat`. See [this SO answer](https://stackoverflow.com/a/67968597) for details.
+
+## IntelliSense stops working
+
+See the [Editor](https://github.com/tareqimbasher/NetPad/wiki/Editor) wiki page. If problems continue to happen, please open an issue.
