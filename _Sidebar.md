@@ -22,3 +22,9 @@
 * [Util](https://github.com/tareqimbasher/NetPad/wiki/Util)
 * [How To](https://github.com/tareqimbasher/NetPad/wiki/How-Tos)  
 * [Troubleshooting](https://github.com/tareqimbasher/NetPad/wiki/Troubleshooting)  
+
+---
+
+### Technical Documentation
+
+* [Solution Structure](Technical_Solution-Structure)
